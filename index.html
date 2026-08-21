@@ -1,0 +1,1633 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DámTo! – Čítanie s porozumením – príbeh a poradie deja</title>
+
+<style>
+*{box-sizing:border-box}
+
+html,body{
+  margin:0;
+  padding:0;
+}
+
+body{
+  font-family:Arial,sans-serif;
+  background:linear-gradient(135deg,#eef7ff,#fff5df);
+  color:#17365d;
+  min-height:100vh;
+}
+
+.wrap{
+  max-width:760px;
+  margin:auto;
+  padding:5px;
+}
+
+.logo{
+  text-align:center;
+  font-size:30px;
+  font-weight:900;
+  line-height:1;
+}
+
+.logo span{
+  color:#ff9f1c;
+}
+
+.slogan{
+  text-align:center;
+  color:#718096;
+  font-weight:700;
+  font-size:11px;
+  margin:2px 0 5px;
+}
+
+.card{
+  background:#fff;
+  border-radius:20px;
+  padding:10px;
+  box-shadow:0 10px 28px rgba(23,54,93,.12);
+}
+
+.center{text-align:center}
+.hidden{display:none!important}
+
+.appIcon{
+  font-size:30px;
+  line-height:1;
+  margin:1px 0;
+}
+
+h1{
+  margin:4px 0;
+  font-size:24px;
+}
+
+.desc{
+  margin:3px 0;
+  font-size:13px;
+}
+
+.levels{
+  display:grid;
+  gap:5px;
+  margin:8px 0;
+}
+
+button{
+  border:0;
+  border-radius:13px;
+  padding:8px;
+  font-size:14px;
+  font-weight:800;
+  cursor:pointer;
+  font-family:Arial,sans-serif;
+}
+
+.level{
+  background:#eef6ff;
+  color:#17365d;
+  border:2px solid transparent;
+}
+
+.level.active{
+  background:#fff7e8;
+  border-color:#ff9f1c;
+}
+
+.level small{
+  font-size:11px;
+  font-weight:700;
+}
+
+.primary{
+  width:100%;
+  background:#2f80ed;
+  color:#fff;
+}
+
+.secondary{
+  background:#eef6ff;
+  color:#17365d;
+}
+
+.mistakes{
+  width:100%;
+  margin-top:5px;
+  background:#fff4df;
+  color:#805400;
+}
+
+.allExercises{
+  background:#fff4df;
+  color:#805400;
+}
+
+.allExercisesHome{
+  width:100%;
+  margin-top:5px;
+}
+
+.top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:5px;
+}
+
+.navButtons{
+  display:flex;
+  gap:5px;
+  flex-wrap:wrap;
+}
+
+.badge{
+  background:#fff4df;
+  padding:6px 9px;
+  border-radius:30px;
+  font-weight:800;
+  font-size:12px;
+}
+
+.progress{
+  height:6px;
+  background:#e9eff5;
+  border-radius:20px;
+  overflow:hidden;
+  margin:5px 0;
+}
+
+.bar{
+  height:100%;
+  background:#ff9f1c;
+  width:0;
+}
+
+.stats{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  color:#65758b;
+  font-size:12px;
+  font-weight:700;
+}
+
+.instruction{
+  text-align:center;
+  color:#65758b;
+  font-weight:800;
+  font-size:13px;
+  margin-top:5px;
+}
+
+.readingBox{
+  background:#eef6ff;
+  border:2px solid #d8eaff;
+  border-radius:14px;
+  padding:8px 10px;
+  margin:6px 0;
+  font-size:15px;
+  line-height:1.35;
+  font-weight:700;
+}
+
+.question{
+  text-align:center;
+  font-size:18px;
+  font-weight:900;
+  margin:6px 0;
+  line-height:1.25;
+}
+
+.answers{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:5px;
+}
+
+.answer{
+  background:#fff;
+  border:2px solid #dce7f2;
+  color:#17365d;
+  padding:7px;
+  line-height:1.25;
+}
+
+.answer:hover{
+  border-color:#2f80ed;
+  background:#f5f9ff;
+}
+
+.answer.keyboardSelected{
+  border-color:#2f80ed;
+  background:#eaf3ff;
+  box-shadow:0 0 0 2px rgba(47,128,237,.12);
+}
+
+.answer.correctChoice{
+  border-color:#39a96b;
+  background:#e9f8ef;
+}
+
+.answer.wrongChoice{
+  border-color:#d95b6a;
+  background:#fff0f2;
+}
+
+.answer:disabled{
+  cursor:default;
+}
+
+.feedback{
+  margin-top:5px;
+  padding:5px 7px;
+  border-radius:10px;
+  font-size:12px;
+}
+
+.good{
+  background:#e9f8ef;
+  color:#176b46;
+}
+
+.bad{
+  background:#fff0f2;
+  color:#9f3047;
+}
+
+#nextButton{
+  margin-top:5px;
+  padding:7px;
+}
+
+.score{
+  font-size:44px;
+  font-weight:900;
+  margin:5px;
+}
+
+.finishButtons{
+  display:flex;
+  gap:5px;
+  margin-top:6px;
+}
+
+.finishButtons button{
+  flex:1;
+}
+
+.footer{
+  text-align:center;
+  color:#8795a7;
+  font-size:10px;
+  margin-top:3px;
+}
+
+@media(max-height:700px){
+  .wrap{padding:4px}
+  .logo{font-size:25px}
+  .slogan{font-size:9px;margin:1px 0 3px}
+  .card{padding:7px}
+  .appIcon{font-size:24px}
+  h1{font-size:20px;margin:2px 0}
+  .desc{font-size:11px;margin:2px 0}
+  button{padding:6px;font-size:12px}
+  .levels{gap:4px;margin:5px 0}
+  .instruction{font-size:11px;margin-top:3px}
+  .readingBox{font-size:12px;padding:6px 8px;margin:4px 0}
+  .question{font-size:15px;margin:4px 0}
+  .answer{padding:5px;font-size:11px}
+  .feedback{font-size:10px;padding:4px}
+  .progress{margin:3px 0}
+}
+
+@media(max-width:520px){
+  .wrap{padding:4px}
+  .card{padding:8px}
+  .logo{font-size:27px}
+  .readingBox{font-size:13px}
+  .question{font-size:16px}
+  .navButtons button{font-size:10px;padding:5px}
+  .badge{font-size:10px;padding:5px 7px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrap">
+
+  <div class="logo">Dám<span>To!</span></div>
+  <div class="slogan">Každý deň o level vyššie.</div>
+
+  <section id="home" class="card center">
+
+    <div class="appIcon">🧩</div>
+
+    <h1>Čítanie s porozumením – príbeh a poradie deja</h1>
+
+    <p class="desc">
+      Čítaj pozorne a sleduj, čo sa stalo skôr, potom a nakoniec.
+    </p>
+
+    <div class="levels">
+
+      <button class="level active" data-level="1">
+        ⭐ Skúšam
+        <br>
+        <small>Prvé, druhé alebo posledné</small>
+      </button>
+
+      <button class="level" data-level="2">
+        ⭐⭐ Už mi to ide
+        <br>
+        <small>Čo bolo predtým alebo potom</small>
+      </button>
+
+      <button class="level" data-level="3">
+        ⭐⭐⭐ DámTo!
+        <br>
+        <small>Logika deja a správna postupnosť</small>
+      </button>
+
+    </div>
+
+    <button id="startBtn" class="primary">
+      ▶ Začať tréning
+    </button>
+
+    <button id="mistakesBtn" class="mistakes">
+      🎯 Precvičiť moje chyby
+      <span id="mistakeCount"></span>
+    </button>
+
+    <button id="allExercisesHomeBtn"
+            class="allExercises allExercisesHome">
+      🏠 Všetky cvičenia
+    </button>
+
+  </section>
+
+
+  <section id="game" class="card hidden">
+
+    <div class="top">
+
+      <div class="navButtons">
+
+        <button id="backBtn" class="secondary">
+          ← Späť
+        </button>
+
+        <button id="allExercisesBtn" class="allExercises">
+          🏠 Všetky cvičenia
+        </button>
+
+      </div>
+
+      <div id="levelBadge" class="badge"></div>
+
+    </div>
+
+    <div class="progress">
+      <div id="bar" class="bar"></div>
+    </div>
+
+    <div class="stats">
+      <span id="counter"></span>
+      <span>🏆 <span id="points">0</span></span>
+    </div>
+
+    <div id="instruction" class="instruction"></div>
+
+    <div id="readingText" class="readingBox"></div>
+
+    <div id="question" class="question"></div>
+
+    <div id="answers" class="answers"></div>
+
+    <div id="feedback"></div>
+
+    <button id="nextButton" class="primary hidden">
+      Ďalej ➜
+    </button>
+
+  </section>
+
+
+  <section id="finish" class="card center hidden">
+
+    <div style="font-size:44px">🏆</div>
+
+    <h1 style="margin:5px">
+      Tréning hotový!
+    </h1>
+
+    <div id="finalScore" class="score"></div>
+
+    <p id="finalMessage"></p>
+
+    <button id="againBtn" class="primary">
+      🔄 Nový náhodný mix
+    </button>
+
+    <div class="finishButtons">
+
+      <button id="homeBtn" class="secondary">
+        ⭐ Vybrať level
+      </button>
+
+      <button id="allExercisesFinishBtn" class="allExercises">
+        🏠 Všetky cvičenia
+      </button>
+
+    </div>
+
+  </section>
+
+  <div class="footer">
+    DámTo! • Čítanie s porozumením – príbeh a poradie deja • verzia 2
+  </div>
+
+</div>
+
+<script>
+
+const ALL_EXERCISES_URL =
+"https://sites.google.com/view/vyssilevel/d%C3%A1mto-online-cvi%C4%8Denia";
+
+const STORAGE_KEY =
+"damtoCitaniePoradieDejaV2";
+
+function goToAllExercises(){
+  window.top.location.href=ALL_EXERCISES_URL;
+}
+
+
+/* =====================================================
+   LEVEL 1
+   ===================================================== */
+
+const level1=[
+
+{
+text:"Adam si obul topánky. Potom si obliekol bundu a vyšiel von.",
+question:"Čo bolo prvé?",
+answers:["vyšiel von","obul si topánky","obliekol si bundu"],
+correct:"obul si topánky"
+},
+
+{
+text:"Ema otvorila zošit. Napísala úlohu a potom ho odložila do tašky.",
+question:"Čo bolo prvé?",
+answers:["napísala úlohu","odložila zošit","otvorila zošit"],
+correct:"otvorila zošit"
+},
+
+{
+text:"Mama umyla jablká. Nakrájala ich a vložila do misy.",
+question:"Čo bolo prvé?",
+answers:["nakrájala jablká","umyla jablká","vložila ich do misy"],
+correct:"umyla jablká"
+},
+
+{
+text:"Peter otvoril dvere. Vošiel do izby a rozsvietil svetlo.",
+question:"Čo bolo prvé?",
+answers:["otvoril dvere","rozsvietil svetlo","vošiel do izby"],
+correct:"otvoril dvere"
+},
+
+{
+text:"Nina vzala pohár. Naliala si vodu a napila sa.",
+question:"Čo bolo prvé?",
+answers:["napila sa","vzala pohár","naliala si vodu"],
+correct:"vzala pohár"
+},
+
+{
+text:"Jakub si pripravil farby. Namaľoval obrázok a nechal ho uschnúť.",
+question:"Čo bolo prvé?",
+answers:["nechal obrázok uschnúť","namaľoval obrázok","pripravil si farby"],
+correct:"pripravil si farby"
+},
+
+{
+text:"Babka zamiesila cesto. Vytvarovala rožky a vložila ich do rúry.",
+question:"Čo bolo prvé?",
+answers:["vložila rožky do rúry","zamiesila cesto","vytvarovala rožky"],
+correct:"zamiesila cesto"
+},
+
+{
+text:"Tomáš prišiel k bicyklu. Nasadil si prilbu a začal jazdiť.",
+question:"Čo bolo prvé?",
+answers:["prišiel k bicyklu","nasadil si prilbu","začal jazdiť"],
+correct:"prišiel k bicyklu"
+},
+
+{
+text:"Lea otvorila knihu. Prečítala dve strany a vložila záložku.",
+question:"Čo bolo prvé?",
+answers:["prečítala dve strany","otvorila knihu","vložila záložku"],
+correct:"otvorila knihu"
+},
+
+{
+text:"Ocko priniesol vedro. Napustil doň vodu a umyl auto.",
+question:"Čo bolo prvé?",
+answers:["umyl auto","priniesol vedro","napustil vodu"],
+correct:"priniesol vedro"
+},
+
+{
+text:"Katka našla semienko. Zasadila ho do črepníka a poliala zeminu.",
+question:"Čo bolo druhé?",
+answers:["našla semienko","zasadila ho","poliala zeminu"],
+correct:"zasadila ho"
+},
+
+{
+text:"Filip sa zobudil. Ustlal si posteľ a išiel sa umyť.",
+question:"Čo bolo druhé?",
+answers:["zobudil sa","ustlal si posteľ","išiel sa umyť"],
+correct:"ustlal si posteľ"
+},
+
+{
+text:"Sára si vybrala ceruzku. Nakreslila dom a obrázok vyfarbila.",
+question:"Čo bolo druhé?",
+answers:["vybrala si ceruzku","nakreslila dom","vyfarbila obrázok"],
+correct:"nakreslila dom"
+},
+
+{
+text:"Miško zobral loptu. Vyšiel na dvor a zavolal kamaráta.",
+question:"Čo bolo druhé?",
+answers:["zobral loptu","vyšiel na dvor","zavolal kamaráta"],
+correct:"vyšiel na dvor"
+},
+
+{
+text:"Dedko zobral košík. Išiel do záhrady a nazbieral jablká.",
+question:"Čo bolo druhé?",
+answers:["nazbieral jablká","išiel do záhrady","zobral košík"],
+correct:"išiel do záhrady"
+},
+
+{
+text:"Hanka si umyla ruky. Sadla si za stôl a začala obedovať.",
+question:"Čo bolo druhé?",
+answers:["umyla si ruky","sadla si za stôl","začala obedovať"],
+correct:"sadla si za stôl"
+},
+
+{
+text:"Martin otvoril chladničku. Vybral mlieko a nalial si ho do pohára.",
+question:"Čo bolo druhé?",
+answers:["nalial si mlieko","vybral mlieko","otvoril chladničku"],
+correct:"vybral mlieko"
+},
+
+{
+text:"Zuzka pripravila taniere. Mama priniesla večeru a rodina si sadla k stolu.",
+question:"Čo bolo druhé?",
+answers:["rodina si sadla k stolu","mama priniesla večeru","Zuzka pripravila taniere"],
+correct:"mama priniesla večeru"
+},
+
+{
+text:"Adam sa postavil k umývadlu. Namočil si kefku a začal si čistiť zuby.",
+question:"Čo bolo druhé?",
+answers:["začal si čistiť zuby","namočil si kefku","postavil sa k umývadlu"],
+correct:"namočil si kefku"
+},
+
+{
+text:"Ela otvorila dáždnik. Vyšla z domu a prešla cez mokrý dvor.",
+question:"Čo bolo druhé?",
+answers:["otvorila dáždnik","vyšla z domu","prešla cez dvor"],
+correct:"vyšla z domu"
+},
+
+{
+text:"Lukáš si pripravil batoh. Vložil doň desiatu a odišiel do školy.",
+question:"Čo bolo posledné?",
+answers:["pripravil si batoh","vložil desiatu","odišiel do školy"],
+correct:"odišiel do školy"
+},
+
+{
+text:"Mama očistila mrkvu. Nakrájala ju a pridala do polievky.",
+question:"Čo bolo posledné?",
+answers:["očistila mrkvu","nakrájala ju","pridala ju do polievky"],
+correct:"pridala ju do polievky"
+},
+
+{
+text:"Marek vybral puzzle. Vysypal dieliky a začal skladať obrázok.",
+question:"Čo bolo posledné?",
+answers:["vybral puzzle","vysypal dieliky","začal skladať obrázok"],
+correct:"začal skladať obrázok"
+},
+
+{
+text:"Psík prišiel k miske. Napil sa vody a ľahol si do pelechu.",
+question:"Čo bolo posledné?",
+answers:["prišiel k miske","napil sa vody","ľahol si do pelechu"],
+correct:"ľahol si do pelechu"
+},
+
+{
+text:"Alenka vybrala list papiera. Napísala babke pozdrav a vložila list do obálky.",
+question:"Čo bolo posledné?",
+answers:["vybrala papier","napísala pozdrav","vložila list do obálky"],
+correct:"vložila list do obálky"
+},
+
+{
+text:"Ocko zapol počítač. Otvoril dokument a začal písať.",
+question:"Čo bolo posledné?",
+answers:["zapol počítač","otvoril dokument","začal písať"],
+correct:"začal písať"
+},
+
+{
+text:"Deti prišli na ihrisko. Rozdelili sa do družstiev a začali hrať futbal.",
+question:"Čo bolo posledné?",
+answers:["prišli na ihrisko","rozdelili sa","začali hrať futbal"],
+correct:"začali hrať futbal"
+},
+
+{
+text:"Babička priniesla kvety. Dala ich do vázy a položila vázu na stôl.",
+question:"Čo bolo posledné?",
+answers:["priniesla kvety","dala ich do vázy","položila vázu na stôl"],
+correct:"položila vázu na stôl"
+},
+
+{
+text:"Janko si obul gumáky. Vzal pršiplášť a vyšiel do dažďa.",
+question:"Čo bolo posledné?",
+answers:["obul si gumáky","vzal pršiplášť","vyšiel do dažďa"],
+correct:"vyšiel do dažďa"
+},
+
+{
+text:"Ema položila zošit na lavicu. Otvorila ho a napísala dátum.",
+question:"Čo bolo posledné?",
+answers:["položila zošit","otvorila ho","napísala dátum"],
+correct:"napísala dátum"
+}
+
+];
+
+
+/* =====================================================
+   LEVEL 2
+   ===================================================== */
+
+const level2=[
+
+{
+text:"Miško si pripravil chlieb. Natrel ho maslom. Nakoniec naň položil syr.",
+question:"Čo urobil po natretí chleba maslom?",
+answers:["pripravil chlieb","položil naň syr","zjedol syr"],
+correct:"položil naň syr"
+},
+
+{
+text:"Nina zasadila semienko. Poliala ho. O niekoľko dní vyrástol výhonok.",
+question:"Čo sa stalo po poliati semienka?",
+answers:["Nina semienko našla.","Vyrástol výhonok.","Semienko položila na stôl."],
+correct:"Vyrástol výhonok."
+},
+
+{
+text:"Adam si obliekol bundu. Obul si topánky. Potom vyšiel z domu.",
+question:"Čo urobil po obutí topánok?",
+answers:["obliekol si bundu","vyšiel z domu","išiel spať"],
+correct:"vyšiel z domu"
+},
+
+{
+text:"Ema otvorila knihu. Prečítala kapitolu. Potom knihu zavrela.",
+question:"Čo urobila po prečítaní kapitoly?",
+answers:["zavrela knihu","otvorila knihu","napísala kapitolu"],
+correct:"zavrela knihu"
+},
+
+{
+text:"Ocko umyl auto. Utrel ho handrou. Potom ho zaparkoval v garáži.",
+question:"Čo nasledovalo po utretí auta?",
+answers:["umývanie auta","zaparkovanie v garáži","jazda do školy"],
+correct:"zaparkovanie v garáži"
+},
+
+{
+text:"Sára nakrájala jablká. Vložila ich do misky. Potom pridala banán.",
+question:"Čo urobila po vložení jabĺk do misky?",
+answers:["pridala banán","nakrájala jablká","misku odložila"],
+correct:"pridala banán"
+},
+
+{
+text:"Peter našiel špinavé tričko. Vložil ho do koša na bielizeň. Potom si obliekol čisté.",
+question:"Čo urobil po odložení špinavého trička?",
+answers:["vypral ho","obliekol si čisté","išiel plávať"],
+correct:"obliekol si čisté"
+},
+
+{
+text:"Katka sa naraňajkovala. Umyla si zuby. Potom odišla do školy.",
+question:"Čo nasledovalo po umytí zubov?",
+answers:["odchod do školy","raňajky","spánok"],
+correct:"odchod do školy"
+},
+
+{
+text:"Filip prišiel na ihrisko. Zavolal kamarátov. Potom začali hrať futbal.",
+question:"Čo sa stalo po zavolaní kamarátov?",
+answers:["Filip odišiel.","Začali hrať futbal.","Prišiel na ihrisko."],
+correct:"Začali hrať futbal."
+},
+
+{
+text:"Mama zamiesila cesto. Nechala ho vykysnúť. Potom z neho vytvarovala bochník.",
+question:"Čo urobila po vykysnutí cesta?",
+answers:["zamiesila ho","vytvarovala bochník","dala ho do chladničky"],
+correct:"vytvarovala bochník"
+},
+
+{
+text:"Martin si pripravil zošit. Napísal úlohu. Potom zošit vložil do tašky.",
+question:"Čo urobil po napísaní úlohy?",
+answers:["vložil zošit do tašky","pripravil zošit","úlohu vymazal"],
+correct:"vložil zošit do tašky"
+},
+
+{
+text:"Babička očistila zemiaky. Nakrájala ich. Potom ich dala variť.",
+question:"Čo urobila po nakrájaní zemiakov?",
+answers:["očistila ich","dala ich variť","zjedla ich"],
+correct:"dala ich variť"
+},
+
+{
+text:"Psík sa napil vody. Zjedol granule. Potom si ľahol do pelechu.",
+question:"Čo urobil po jedle?",
+answers:["ľahol si do pelechu","napil sa vody","vyšiel von"],
+correct:"ľahol si do pelechu"
+},
+
+{
+text:"Lea si pripravila farby. Namaľovala dúhu. Potom obrázok nechala uschnúť.",
+question:"Čo nasledovalo po namaľovaní dúhy?",
+answers:["pripravila farby","obrázok nechala uschnúť","obrázok roztrhala"],
+correct:"obrázok nechala uschnúť"
+},
+
+{
+text:"Tomáš si zobral knihu. Sadol si na kreslo. Potom začal čítať.",
+question:"Čo urobil po tom, ako si sadol?",
+answers:["zobral knihu","začal čítať","odišiel z izby"],
+correct:"začal čítať"
+},
+
+{
+text:"Zuzka našla špinavú šálku. Umyla ju. Potom ju položila na poličku.",
+question:"Čo nasledovalo po umytí šálky?",
+answers:["položila ju na poličku","našla ju","rozbila ju"],
+correct:"položila ju na poličku"
+},
+
+{
+text:"Ocko priniesol drevo. Zapálil oheň v kozube. Potom sa izba začala zohrievať.",
+question:"Čo sa stalo po zapálení ohňa?",
+answers:["Ocko priniesol drevo.","Izba sa začala zohrievať.","Oheň zhasol."],
+correct:"Izba sa začala zohrievať."
+},
+
+{
+text:"Janko si umyl ruky. Osušil si ich uterákom. Potom si sadol k obedu.",
+question:"Čo urobil po osušení rúk?",
+answers:["sadol si k obedu","umyl si ruky","išiel von"],
+correct:"sadol si k obedu"
+},
+
+{
+text:"Deti postavili snehuliaka. Dali mu oči z uhlíkov. Potom mu nasadili hrniec.",
+question:"Čo urobili po vytvorení očí?",
+answers:["postavili snehuliaka","nasadili mu hrniec","snehuliaka zbúrali"],
+correct:"nasadili mu hrniec"
+},
+
+{
+text:"Ela otvorila dáždnik. Vyšla do dažďa. Potom prešla k autobusovej zastávke.",
+question:"Čo urobila po odchode do dažďa?",
+answers:["išla k zastávke","otvorila dáždnik","vrátila sa spať"],
+correct:"išla k zastávke"
+},
+
+{
+text:"Marek vybral puzzle zo skrine. Vysypal dieliky. Potom začal skladať okraj obrázka.",
+question:"Čo nasledovalo po vysypaní dielikov?",
+answers:["vybral puzzle","začal skladať okraj","odložil ich"],
+correct:"začal skladať okraj"
+},
+
+{
+text:"Mama naliala polievku do tanierov. Zavolala rodinu. Potom si všetci sadli k stolu.",
+question:"Čo nasledovalo po zavolaní rodiny?",
+answers:["všetci si sadli k stolu","mama varila polievku","rodina odišla"],
+correct:"všetci si sadli k stolu"
+},
+
+{
+text:"Nina si obula korčule. Vstúpila na ľad. Potom začala pomaly korčuľovať.",
+question:"Čo urobila po vstupe na ľad?",
+answers:["obula si korčule","začala korčuľovať","išla domov"],
+correct:"začala korčuľovať"
+},
+
+{
+text:"Dedko nazbieral jablká. Priniesol ich domov. Potom ich babka uložila do košíka.",
+question:"Čo nasledovalo po prinesení jabĺk?",
+answers:["dedko ich nazbieral","babka ich uložila","jablká vyrástli"],
+correct:"babka ich uložila"
+},
+
+{
+text:"Jakub napísal pohľadnicu. Nalepil známku. Potom ju vhodil do schránky.",
+question:"Čo urobil po nalepení známky?",
+answers:["vhodil pohľadnicu do schránky","napísal pohľadnicu","známku odlepil"],
+correct:"vhodil pohľadnicu do schránky"
+},
+
+{
+text:"Sára pripravila taniere. Ocko priniesol pizzu. Potom si rodina sadla k večeri.",
+question:"Čo sa stalo po prinesení pizze?",
+answers:["Sára pripravila taniere.","Rodina si sadla k večeri.","Ocko pizzu vyhodil."],
+correct:"Rodina si sadla k večeri."
+},
+
+{
+text:"Vrabec našiel omrvinku. Zobol ju. Potom odletel na strom.",
+question:"Čo urobil po zjedení omrvinky?",
+answers:["odletel na strom","našiel omrvinku","spadol na zem"],
+correct:"odletel na strom"
+},
+
+{
+text:"Hanka si pripravila uterák. Osprchovala sa. Potom si vysušila vlasy.",
+question:"Čo urobila po sprchovaní?",
+answers:["pripravila uterák","vysušila si vlasy","išla plávať"],
+correct:"vysušila si vlasy"
+},
+
+{
+text:"Adam zobral kŕmidlo. Nasypal doň semienka. Potom ho zavesil na strom.",
+question:"Čo nasledovalo po nasypaní semienok?",
+answers:["zavesil kŕmidlo na strom","zobral kŕmidlo","semienka vysypal"],
+correct:"zavesil kŕmidlo na strom"
+},
+
+{
+text:"Katka si pripravila zošity. Skontrolovala rozvrh. Potom ich vložila do školskej tašky.",
+question:"Čo urobila po kontrole rozvrhu?",
+answers:["pripravila zošity","vložila ich do tašky","išla spať bez tašky"],
+correct:"vložila ich do tašky"
+}
+
+];
+
+
+/* =====================================================
+   LEVEL 3
+   ===================================================== */
+
+const level3=[
+
+{
+text:"Filip si ráno všimol, že vonku sneží. Obliekol si teplú bundu a nasadil čiapku. Potom vyšiel von.",
+question:"Čo sa muselo stať predtým, ako Filip vyšiel von?",
+answers:["Filip si vyzul topánky.","Filip sa teplo obliekol.","Filip sa vrátil domov."],
+correct:"Filip sa teplo obliekol."
+},
+
+{
+text:"Adam zasadil semienko do črepníka. Každý deň ho polieval. Po niekoľkých dňoch vyrástol zelený výhonok.",
+question:"Ktoré poradie dáva zmysel?",
+answers:["zasadiť → polievať → vyrastie výhonok","výhonok → zasadiť → polievať","polievať → výhonok → zasadiť"],
+correct:"zasadiť → polievať → vyrastie výhonok"
+},
+
+{
+text:"Ema prišla domov v mokrých topánkach. Prezula sa do papúč a potom si sadla k obedu.",
+question:"Čo urobila Ema pred obedom?",
+answers:["išla spať","prezula sa","vyšla von"],
+correct:"prezula sa"
+},
+
+{
+text:"Mama vybrala koláč z rúry. Nechala ho vychladnúť a potom ho nakrájala.",
+question:"Čo sa muselo stať pred krájaním?",
+answers:["Koláč vychladol.","Koláč sa zjedol.","Koláč sa vložil späť do rúry."],
+correct:"Koláč vychladol."
+},
+
+{
+text:"Tomáš našiel na zemi rozliatu vodu. Priniesol handru, vodu utrel a podlaha bola opäť suchá.",
+question:"Čo nasledovalo po prinesení handry?",
+answers:["Tomáš vodu rozlial.","Tomáš vodu utrel.","Tomáš odišiel spať."],
+correct:"Tomáš vodu utrel."
+},
+
+{
+text:"Katka si pripravila farby. Namaľovala obrázok a potom ho položila na parapet, aby uschol.",
+question:"Ktorá udalosť do deja nepatrí?",
+answers:["Katka si pripravila farby.","Katka namaľovala obrázok.","Katka si uvarila polievku."],
+correct:"Katka si uvarila polievku."
+},
+
+{
+text:"Peter otvoril dáždnik. Prešiel cez dvor a nastúpil do autobusu.",
+question:"Čo bolo bezprostredne pred nastúpením do autobusu?",
+answers:["Prešiel cez dvor.","Otvoril dáždnik.","Vystúpil z autobusu."],
+correct:"Prešiel cez dvor."
+},
+
+{
+text:"Sára našla špinavé jablko. Umyla ho a potom ho zjedla.",
+question:"Prečo bolo správne umyť jablko skôr, než ho zjedla?",
+answers:["Aby bolo väčšie.","Bolo špinavé.","Aby sa zmenilo na hrušku."],
+correct:"Bolo špinavé."
+},
+
+{
+text:"Ocko vložil špinavé oblečenie do práčky. Zapol práčku a neskôr oblečenie vybral čisté.",
+question:"Ktoré poradie je správne?",
+answers:["vybrať čisté → vložiť špinavé → zapnúť","vložiť špinavé → zapnúť práčku → vybrať čisté","zapnúť → vybrať → vložiť"],
+correct:"vložiť špinavé → zapnúť práčku → vybrať čisté"
+},
+
+{
+text:"Nina si umyla zuby. Potom si obliekla pyžamo a ľahla si do postele.",
+question:"Čo sa stalo ako posledné?",
+answers:["umyla si zuby","obliekla si pyžamo","ľahla si do postele"],
+correct:"ľahla si do postele"
+},
+
+{
+text:"Jakub prišiel na ihrisko. Najprv sa rozcvičil a potom začal behať.",
+question:"Čo urobil Jakub pred behaním?",
+answers:["išiel domov","rozcvičil sa","ľahol si"],
+correct:"rozcvičil sa"
+},
+
+{
+text:"Lea položila špinavý tanier do drezu. Umyla ho a odložila do skrinky.",
+question:"Čo muselo nastať pred odložením taniera?",
+answers:["Tanier sa rozbil.","Tanier sa umyl.","Tanier sa naplnil polievkou."],
+correct:"Tanier sa umyl."
+},
+
+{
+text:"Adam si pripravil zošit. Napísal domácu úlohu a potom ho vložil do tašky.",
+question:"Ktorá udalosť do tohto postupu nepatrí?",
+answers:["pripraviť zošit","zasadiť strom","vložiť zošit do tašky"],
+correct:"zasadiť strom"
+},
+
+{
+text:"Babička nazbierala jahody. Umyla ich a pripravila z nich dezert.",
+question:"Čo bolo potrebné urobiť pred prípravou dezertu?",
+answers:["jahody vyhodiť","jahody umyť","jahody schovať pod posteľ"],
+correct:"jahody umyť"
+},
+
+{
+text:"Miško našiel prázdnu misku svojho psa. Nasypal do nej granule a pes začal jesť.",
+question:"Čo spôsobilo, že pes začal jesť?",
+answers:["Miško misku schoval.","Miško nasypal granule.","Pes odišiel von."],
+correct:"Miško nasypal granule."
+},
+
+{
+text:"Hanka si pripravila knihu. Sadla si do kresla a začala čítať.",
+question:"Ktoré poradie je správne?",
+answers:["pripraviť knihu → sadnúť si → čítať","čítať → kniha → sadnúť","sadnúť → čítať → pripraviť knihu"],
+correct:"pripraviť knihu → sadnúť si → čítať"
+},
+
+{
+text:"Martin videl, že na zemi ležia rozhádzané hračky. Pozbieral ich a vložil do krabice.",
+question:"Čo sa stalo ako posledné?",
+answers:["hračky boli rozhádzané","Martin ich pozbieral","hračky skončili v krabici"],
+correct:"hračky skončili v krabici"
+},
+
+{
+text:"Mama očistila zemiaky. Nakrájala ich a potom ich dala variť.",
+question:"Čo sa muselo stať pred varením?",
+answers:["Zemiaky sa zjedli.","Zemiaky sa nakrájali.","Zemiaky sa schovali."],
+correct:"Zemiaky sa nakrájali."
+},
+
+{
+text:"Deti postavili snehuliaka. Potom mu dali oči a nakoniec nasadili hrniec.",
+question:"Čo sa stalo medzi postavením snehuliaka a nasadením hrnca?",
+answers:["Deti odišli domov.","Dali mu oči.","Snehuliak sa roztopil."],
+correct:"Dali mu oči."
+},
+
+{
+text:"Ocko zapol rúru. Mama vložila dovnútra plech s koláčom. Po upečení koláč vybrala.",
+question:"Ktoré poradie dáva zmysel?",
+answers:["vybrať koláč → vložiť plech → zapnúť rúru","zapnúť rúru → vložiť plech → vybrať upečený koláč","vložiť plech → vybrať koláč → zapnúť rúru"],
+correct:"zapnúť rúru → vložiť plech → vybrať upečený koláč"
+},
+
+{
+text:"Zuzka si obula korčule. Vstúpila na ľad a začala korčuľovať.",
+question:"Čo by bolo nelogické urobiť ako prvé?",
+answers:["obuť si korčule","ísť k ľadu","začať korčuľovať bez korčúľ"],
+correct:"začať korčuľovať bez korčúľ"
+},
+
+{
+text:"Filip našiel na stole otvorený zošit. Dopísal úlohu a potom zošit zavrel.",
+question:"Čo urobil Filip pred zatvorením zošita?",
+answers:["išiel spať","dopísal úlohu","roztrhal zošit"],
+correct:"dopísal úlohu"
+},
+
+{
+text:"Ema naliala vodu do kvetináča. O niekoľko dní rastlina vyrástla vyššie.",
+question:"Čo bolo pred rastom rastliny?",
+answers:["Rastlina zmizla.","Ema ju poliala.","Ema ju vyhodila."],
+correct:"Ema ju poliala."
+},
+
+{
+text:"Tomáš prišiel domov so špinavými rukami. Umyľ si ich a potom si sadol k jedlu.",
+question:"Prečo si mal umyť ruky pred jedlom?",
+answers:["Aby boli mokré.","Boli špinavé.","Aby mohol ísť von."],
+correct:"Boli špinavé."
+},
+
+{
+text:"Sára si nachystala veci na plávanie. Potom sa prezliekla do plaviek a vošla do bazéna.",
+question:"Ktorá udalosť do deja nepatrí?",
+answers:["pripraviť veci","obliecť plavky","zasadiť mrkvu"],
+correct:"zasadiť mrkvu"
+},
+
+{
+text:"Dedko priniesol drevo. Rozložil oheň a o chvíľu bolo pri kozube teplo.",
+question:"Čo spôsobilo, že bolo teplo?",
+answers:["Dedko otvoril okno.","Rozložil oheň.","Drevo odniesol preč."],
+correct:"Rozložil oheň."
+},
+
+{
+text:"Katka najprv otvorila peračník. Potom vybrala pero a napísala svoje meno.",
+question:"Čo sa stalo medzi otvorením peračníka a napísaním mena?",
+answers:["Katka odišla.","Vybrala pero.","Zavrela zošit."],
+correct:"Vybrala pero."
+},
+
+{
+text:"Veverička našla orech. Schovala ho pod lístie a potom odbehla.",
+question:"Čo urobila pred odbehnutím?",
+answers:["Orech zjedla.","Schovala orech.","Vyliezla na strechu."],
+correct:"Schovala orech."
+},
+
+{
+text:"Janko vložil list do obálky. Zalepil ju, nalepil známku a vhodil ju do schránky.",
+question:"Čo sa muselo stať skôr než vhodenie do schránky?",
+answers:["List sa musel roztrhať.","Obálka musela byť pripravená a označená známkou.","List sa musel namočiť."],
+correct:"Obálka musela byť pripravená a označená známkou."
+},
+
+{
+text:"Nina si všimla, že jej topánky sú mokré. Vyzula ich, položila ich ku kúreniu a obula si suché papuče.",
+question:"Ktoré poradie je správne?",
+answers:["vyzuť mokré topánky → dať ich ku kúreniu → obuť si papuče","obuť papuče → vyzuť topánky → dať ku kúreniu","dať topánky ku kúreniu → obuť papuče → vyzuť topánky"],
+correct:"vyzuť mokré topánky → dať ich ku kúreniu → obuť si papuče"
+}
+
+];
+
+
+/* =====================================================
+   STAV APLIKÁCIE
+   ===================================================== */
+
+let selectedLevel=1;
+let questions=[];
+let current=0;
+let score=0;
+let locked=false;
+let selectedAnswerIndex=0;
+let mistakeMode=false;
+
+const $=id=>document.getElementById(id);
+
+
+/* =====================================================
+   POMOCNÉ FUNKCIE
+   ===================================================== */
+
+function shuffle(array){
+  const a=[...array];
+
+  for(let i=a.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+
+  return a;
+}
+
+function source(){
+  if(selectedLevel===1) return level1;
+  if(selectedLevel===2) return level2;
+  return level3;
+}
+
+function levelLabel(level){
+  if(level===1) return "⭐ Skúšam";
+  if(level===2) return "⭐⭐ Už mi to ide";
+  return "⭐⭐⭐ DámTo!";
+}
+
+function levelInstruction(level){
+  if(level===1) return "Sleduj poradie udalostí.";
+  if(level===2) return "Rozhodni, čo bolo predtým alebo potom.";
+  return "Premýšľaj o logike a postupnosti deja.";
+}
+
+function show(id){
+  ["home","game","finish"].forEach(name=>{
+    $(name).classList.add("hidden");
+  });
+
+  $(id).classList.remove("hidden");
+  window.scrollTo(0,0);
+}
+
+
+/* =====================================================
+   CHYBY
+   ===================================================== */
+
+function getMistakes(){
+  try{
+    return JSON.parse(
+      localStorage.getItem(STORAGE_KEY)||"{}"
+    );
+  }catch(e){
+    return {};
+  }
+}
+
+function setMistakes(data){
+  localStorage.setItem(
+    STORAGE_KEY,
+    JSON.stringify(data)
+  );
+
+  updateMistakeCount();
+}
+
+function taskId(level,index){
+  return "l"+level+"-"+index;
+}
+
+function allTasks(){
+  const result=[];
+
+  [
+    {level:1,data:level1},
+    {level:2,data:level2},
+    {level:3,data:level3}
+  ].forEach(group=>{
+
+    group.data.forEach((item,index)=>{
+
+      result.push({
+        ...item,
+        level:group.level,
+        id:taskId(group.level,index)
+      });
+
+    });
+
+  });
+
+  return result;
+}
+
+function updateMistakeCount(){
+  const count=
+    Object.keys(getMistakes()).length;
+
+  $("mistakeCount").textContent=
+    count ? " ("+count+")" : "";
+}
+
+
+/* =====================================================
+   LEVELY
+   ===================================================== */
+
+document.querySelectorAll(".level").forEach(button=>{
+
+  button.addEventListener("click",()=>{
+
+    selectedLevel=
+      Number(button.dataset.level);
+
+    document.querySelectorAll(".level")
+      .forEach(item=>{
+        item.classList.remove("active");
+      });
+
+    button.classList.add("active");
+
+  });
+
+});
+
+
+/* =====================================================
+   TLAČIDLÁ
+   ===================================================== */
+
+$("startBtn").addEventListener("click",startTraining);
+$("mistakesBtn").addEventListener("click",startMistakeTraining);
+
+$("backBtn").addEventListener("click",()=>{
+  show("home");
+});
+
+$("homeBtn").addEventListener("click",()=>{
+  show("home");
+});
+
+$("againBtn").addEventListener("click",()=>{
+
+  if(mistakeMode){
+    startMistakeTraining();
+  }else{
+    startTraining();
+  }
+
+});
+
+$("nextButton").addEventListener("click",nextQuestion);
+
+$("allExercisesHomeBtn").addEventListener("click",goToAllExercises);
+$("allExercisesBtn").addEventListener("click",goToAllExercises);
+$("allExercisesFinishBtn").addEventListener("click",goToAllExercises);
+
+
+/* =====================================================
+   TRÉNING
+   ===================================================== */
+
+function startTraining(){
+
+  mistakeMode=false;
+
+  questions=shuffle(
+    source().map((item,index)=>({
+      ...item,
+      level:selectedLevel,
+      id:taskId(selectedLevel,index)
+    }))
+  ).slice(0,10);
+
+  current=0;
+  score=0;
+
+  show("game");
+  render();
+}
+
+
+/* =====================================================
+   TRÉNING CHÝB
+   ===================================================== */
+
+function startMistakeTraining(){
+
+  const mistakes=getMistakes();
+
+  const list=allTasks().filter(
+    q=>mistakes[q.id]
+  );
+
+  if(!list.length){
+    alert("🎉 Nemáš žiadne chyby na precvičenie.");
+    return;
+  }
+
+  mistakeMode=true;
+  questions=shuffle(list).slice(0,10);
+
+  current=0;
+  score=0;
+
+  show("game");
+  render();
+}
+
+
+/* =====================================================
+   ZOBRAZENIE OTÁZKY
+   ===================================================== */
+
+function render(){
+
+  locked=false;
+  selectedAnswerIndex=0;
+
+  if(current>=questions.length){
+    finish();
+    return;
+  }
+
+  const q=questions[current];
+
+  $("counter").textContent=
+    (current+1)+" / "+questions.length;
+
+  $("points").textContent=score;
+
+  $("bar").style.width=
+    (current/questions.length*100)+"%";
+
+  $("levelBadge").textContent=
+    levelLabel(q.level);
+
+  $("instruction").textContent=
+    levelInstruction(q.level);
+
+  $("readingText").textContent=q.text;
+
+  $("question").textContent=q.question;
+
+  $("feedback").innerHTML="";
+  $("feedback").className="";
+
+  $("nextButton").classList.add("hidden");
+
+  const box=$("answers");
+  box.innerHTML="";
+
+  shuffle(q.answers).forEach((answer,index)=>{
+
+    const button=document.createElement("button");
+
+    button.className="answer";
+    button.textContent=answer;
+    button.dataset.answer=answer;
+
+    button.addEventListener("click",()=>{
+
+      selectedAnswerIndex=index;
+
+      updateKeyboardSelection();
+
+      checkAnswer(
+        answer===q.correct,
+        answer
+      );
+
+    });
+
+    box.appendChild(button);
+
+  });
+
+  updateKeyboardSelection();
+}
+
+
+/* =====================================================
+   KLÁVESNICA
+   ===================================================== */
+
+function updateKeyboardSelection(){
+
+  const buttons=[
+    ...document.querySelectorAll(".answer")
+  ];
+
+  buttons.forEach((button,index)=>{
+
+    button.classList.toggle(
+      "keyboardSelected",
+      index===selectedAnswerIndex &&
+      !button.disabled
+    );
+
+  });
+
+}
+
+
+/* =====================================================
+   VYHODNOTENIE
+   ===================================================== */
+
+function checkAnswer(ok,chosen){
+
+  if(locked) return;
+
+  locked=true;
+
+  const q=questions[current];
+
+  const mistakes=getMistakes();
+
+  const feedback=$("feedback");
+
+  if(ok){
+
+    score++;
+
+    delete mistakes[q.id];
+
+    feedback.className="feedback good";
+
+    feedback.innerHTML=
+      "🎉 <b>Výborne!</b> Správna odpoveď.";
+
+  }else{
+
+    mistakes[q.id]=true;
+
+    feedback.className="feedback bad";
+
+    feedback.innerHTML=
+      "❌ <b>Nesprávne.</b> Správna odpoveď je <b>"+
+      q.correct+
+      "</b>";
+
+  }
+
+  setMistakes(mistakes);
+
+  $("points").textContent=score;
+
+  document.querySelectorAll(".answer").forEach(button=>{
+
+    button.disabled=true;
+
+    if(button.dataset.answer===q.correct){
+      button.classList.add("correctChoice");
+    }
+
+    if(!ok && button.dataset.answer===chosen){
+      button.classList.add("wrongChoice");
+    }
+
+  });
+
+  $("nextButton").classList.remove("hidden");
+}
+
+
+/* =====================================================
+   ĎALEJ
+   ===================================================== */
+
+function nextQuestion(){
+  current++;
+  render();
+  window.scrollTo(0,0);
+}
+
+
+/* =====================================================
+   ŠÍPKY + ENTER
+   ===================================================== */
+
+document.addEventListener("keydown",event=>{
+
+  if($("game").classList.contains("hidden")){
+    return;
+  }
+
+  const buttons=[
+    ...document.querySelectorAll(".answer")
+  ];
+
+  if(locked && event.key==="Enter"){
+
+    event.preventDefault();
+
+    nextQuestion();
+
+    return;
+  }
+
+  if(locked || !buttons.length){
+    return;
+  }
+
+  if(
+    event.key==="ArrowRight" ||
+    event.key==="ArrowDown"
+  ){
+
+    event.preventDefault();
+
+    selectedAnswerIndex=
+      (selectedAnswerIndex+1)%buttons.length;
+
+    updateKeyboardSelection();
+
+    return;
+  }
+
+  if(
+    event.key==="ArrowLeft" ||
+    event.key==="ArrowUp"
+  ){
+
+    event.preventDefault();
+
+    selectedAnswerIndex=
+      (
+        selectedAnswerIndex-1+
+        buttons.length
+      )%buttons.length;
+
+    updateKeyboardSelection();
+
+    return;
+  }
+
+  if(event.key==="Enter"){
+
+    event.preventDefault();
+
+    const selected=
+      buttons[selectedAnswerIndex];
+
+    if(selected && !selected.disabled){
+      selected.click();
+    }
+
+  }
+
+});
+
+
+/* =====================================================
+   KONIEC
+   ===================================================== */
+
+function finish(){
+
+  $("finalScore").textContent=
+    score+" / "+questions.length;
+
+  const percent=
+    questions.length
+      ? score/questions.length
+      : 0;
+
+  $("finalMessage").textContent=
+    percent===1
+      ? "Perfektné! Bez chyby. 🌟"
+    : percent>=0.8
+      ? "Výborne! 🚀"
+    : percent>=0.6
+      ? "Pekná práca. 💪"
+    : "Skús ešte jeden tréning. 🌱";
+
+  updateMistakeCount();
+
+  show("finish");
+}
+
+
+/* =====================================================
+   SPUSTENIE
+   ===================================================== */
+
+updateMistakeCount();
+
+</script>
+
+</body>
+</html>
